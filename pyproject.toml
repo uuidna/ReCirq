@@ -1,0 +1,9 @@
+[project]
+name = "recirq-qpu"
+version = "0.1.0"
+description = "Python modules for quantum computing applications and experiments using Cirq. Research using Cirq! \u2014 adapter for qpu.uuidna.com"
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
