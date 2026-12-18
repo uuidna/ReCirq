@@ -1,4 +1,5 @@
 import unittest
+from recirq_qpu.mcp_client import call_tool
 from recirq_qpu import cirq_statements, qaoa_maxcut, quantumlib_metadata, xeb_collision
 
 
@@ -13,6 +14,13 @@ class ReCirqAdapterTests(unittest.TestCase):
         self.assertTrue(xeb["speckled"])
         stmt = cirq_statements()["structuredContent"]
         self.assertGreaterEqual(len(stmt["statements"]), 1)
+
+
+    def test_full_use_cases(self) -> None:
+        from recirq_qpu.mcp_client import assert_proof_receipt
+        assert_proof_receipt(call_tool("algorithm", {"name": "qaoa", "nodes": 4}))
+        with self.assertRaises(RuntimeError):
+            call_tool("statements", {"topic": "nonexistent_topic_xyz"})
 
 
 if __name__ == "__main__":
