@@ -1,6 +1,5 @@
-"""ReCirq adapter for https://qpu.uuidna.com/api/mcp."""
+"""ReCirq adapter: experiments computed locally with upstream Cirq."""
 
-from .mcp_client import DEFAULT_ENDPOINT, call_tool
-from .adapter import REPOSITORY, cirq_statements, qaoa_maxcut, quantumlib_metadata, xeb_collision
+from .adapter import EXPERIMENTS, REPOSITORY, qaoa_maxcut, quantumlib_metadata, xeb_collision
 
-__all__ = ["DEFAULT_ENDPOINT", "REPOSITORY", "call_tool", "cirq_statements", "qaoa_maxcut", "quantumlib_metadata", "xeb_collision"]
+__all__ = ["EXPERIMENTS", "REPOSITORY", "qaoa_maxcut", "quantumlib_metadata", "xeb_collision"]

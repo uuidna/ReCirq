@@ -1,25 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertProofReceipt, callQpuTool, callQpuToolExpectError, getQuantumlibEntry, listQpuTools, REPOSITORY, runModelProbe } from "../src/index.ts";
+import { qaoaMaxcut, quantumlibMetadata, REPOSITORY, xebCollision } from "../src/index.ts";
 
-test(`${REPOSITORY} TypeScript adapter connects cleanly and tests all mapped tools`, async () => {
-  const { tools } = await listQpuTools();
-  for (const reqTool of ["algorithm", "statements"]) assert.ok(tools.some((t) => t.name === reqTool));
-  const meta = await getQuantumlibEntry();
-  assert.equal(meta.structuredContent.repositories[0].sealed, true);
-  assertProofReceipt(meta);
-
-  const probe = await runModelProbe();
-  assertProofReceipt(probe);
-  assert.equal(probe.structuredContent.name, "qaoa");
-
-  const xeb = await callQpuTool("algorithm", { name: "xeb", qubits: 4, cycles: 12 });
-  assertProofReceipt(xeb);
-  assert.equal(xeb.structuredContent.name, "xeb");
-
-  const stmts = await callQpuTool("statements", { topic: "cirq" });
-  assertProofReceipt(stmts);
-  assert.ok((stmts.structuredContent.statements as unknown[]).length >= 1);
-
-  await callQpuToolExpectError("statements", { topic: "nonexistent_topic_xyz" });
+test(`${REPOSITORY} TypeScript adapter computes locally through upstream Cirq`, () => {
+  assert.equal(quantumlibMetadata().package, "cirq");
+  const qaoa = qaoaMaxcut(4);
+  assert.ok(qaoa.expectedCut > qaoa.randomCut);
+  const xeb = xebCollision(4, 12);
+  assert.equal(xeb.dimension, 16);
+  assert.ok(Math.abs(xeb.collision / xeb.porterThomas - 1) < 0.25);
+  assert.throws(() => qaoaMaxcut(2), /at least 3/);
 });

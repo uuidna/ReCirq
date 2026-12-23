@@ -4,13 +4,11 @@ Python modules for quantum computing applications and experiments using Cirq. Re
 
 - **Upstream model**: <https://github.com/quantumlib/ReCirq>
 - **Primary language**: Python
-- **QPU endpoint**: <https://qpu.uuidna.com/api/mcp>
-- **QPU tools**: `algorithm`, `statements`
-- **QPU register address**: `d346168d-9635-79ba-8b5c-e6819d5c4262`
+- **Computed by**: the upstream `cirq` package, locally (`qaoa_maxcut`, `xeb_collision`); no network call
 
 ## Test
 
 ```bash
-npm run test:native   # PYTHONPATH=src python3 -m unittest discover -s tests -v
+npm run test:native   # PYTHONPATH=src ${PYTHON:-python3} -m unittest discover -s tests -v (Python ≥ 3.10 with cirq installed)
 npm test              # node --test tests/adapter.test.ts
 ```
